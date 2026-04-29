@@ -175,6 +175,9 @@ async fn main() {
         let mut lbl_win = Label::new("", 25.0, 185.0, 150);
         lbl_win.with_alignment(modules::label::TextAlign::Center);
     let mut playenabled = false; 
+    
+    lbl_win.with_colors(BLACK, Some(BLUE));
+    lbl_win.set_visible(false);
     loop {
         clear_background(BLUE);
                                         
@@ -203,6 +206,7 @@ async fn main() {
             btn_33.visible = true;
             lastplayed = 0;
             playenabled = false;
+            lbl_win.set_visible(false);
             lbl_11.set_text("".to_string());
             lbl_12.set_text("".to_string());
             lbl_13.set_text("".to_string());
@@ -247,6 +251,7 @@ async fn main() {
                tttgrid[0][2] == playermode && tttgrid[1][1] == playermode && tttgrid[2][0] == playermode {
                 lbl_win.set_text("win".to_string());
                 moveavailable = false;
+                lbl_win.set_visible(true);
             } else if 
             tttgrid[0][0] != playermode && tttgrid[0][1] != playermode && tttgrid[0][2] != playermode && tttgrid[0][0] != "" && tttgrid[0][1] != "" && tttgrid[0][2] != "" || 
             tttgrid[1][0] != playermode && tttgrid[1][1] != playermode && tttgrid[1][2] != playermode && tttgrid[1][0] != "" && tttgrid[1][1] != "" && tttgrid[1][2] != "" || 
@@ -257,9 +262,11 @@ async fn main() {
             tttgrid[0][0] != playermode && tttgrid[1][1] != playermode && tttgrid[2][2] != playermode && tttgrid[0][0] != "" && tttgrid[1][1] != "" && tttgrid[2][2] != "" || 
             tttgrid[0][2] != playermode && tttgrid[1][1] != playermode && tttgrid[2][0] != playermode && tttgrid[2][0] != "" && tttgrid[1][1] != "" && tttgrid[0][2] != ""{
                 lbl_win.set_text("lose".to_string());
+                lbl_win.set_visible(true);
                 moveavailable = false;
             } else if moveavailable == false {
                 lbl_win.set_text("draw".to_string());
+                lbl_win.set_visible(true);
             }
         }
         if lastplayed == 0 {
